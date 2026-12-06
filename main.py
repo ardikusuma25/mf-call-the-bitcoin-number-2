@@ -7,14 +7,10 @@ import os
 ENTRY = '$44,250 - liquidations halved from $2B to $1B in three days and funding sits neutral with Fear & Greed at 8: the forced sellers are thinning, not gone, so Bitcoin grinds back over $44,000 into Monday - but the Fed meets Tuesday, and nobody chases far ahead of it.'
 
 
-def write_entry(text, out_dir="/output"):
-    os.makedirs(out_dir, exist_ok=True)
-    with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
-        f.write(text)
-
-
 def main():
-    write_entry(ENTRY)
+    os.makedirs("/output", exist_ok=True)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(ENTRY)
     print(f"wrote entry.txt ({len(ENTRY)} chars)")
 
 
